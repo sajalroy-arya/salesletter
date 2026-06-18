@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Cosmetic Growth Package Advertisement</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #09090b;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --accent-rose: #e4b4b4;
+            --accent-rose-glow: rgba(228, 180, 180, 0.15);
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 16:9 Cinema Aspect Ratio Viewport Container */
+        #ad-viewport {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-width: 1920px;
+            max-height: 1080px;
+            aspect-ratio: 16 / 9;
+            background: radial-gradient(circle at 50% 50%, #1c1919 0%, #09090b 70%);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            overflow: hidden;
+            perspective: 1400px;
+        }
+
+        /* Subtle Luxury Grid Overlay */
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+            background-size: 80px 80px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Ambient Voiceover Graphic */
+        .voiceover-bar {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-style: italic;
+            color: var(--accent-rose);
+            text-align: center;
+            z-index: 100;
+            opacity: 0;
+            width: 80%;
+            letter-spacing: 0.5px;
+        }
+
+        /* Scenes Standard Setup */
+        .scene {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 2;
+        }
+
+        /* --- Scene 1 Elements --- */
+        .search-container {
+            width: 600px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 18px 28px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .search-icon {
+            color: var(--accent-rose);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        .typing-text {
+            font-size: 1.25rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            border-right: 2px solid var(--accent-rose);
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+        }
+
+        /* --- Scene 2 Elements --- */
+        .results-wrapper {
+            width: 700px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .competitor-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 20px;
+            border-radius: 12px;
+            opacity: 0;
+        }
+        .competitor-title {
+            color: #5b8bf7;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            text-decoration: underline;
+        }
+        .competitor-url {
+            color: #00aa6c;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+        }
+        .competitor-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* --- Scene 3 Elements --- */
+        .premium-mockup {
+            width: 850px;
+            height: 480px;
+            background: #121214;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 16px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.8);
+            overflow: hidden;
+            position: relative;
+            transform: rotateX(10deg) rotateY(-10deg);
+        }
+        .mockup-nav {
+            height: 45px;
+            background: rgba(255,255,255,0.02);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        .mockup-body {
+            padding: 35px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+        }
+        .clinic-hero h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+        .clinic-hero p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .gallery-img {
+            background: #222;
+            height: 120px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .gallery-img::after {
+            content: 'Before / After';
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            font-size: 0.65rem;
+            background: rgba(0,0,0,0.6);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .right-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .doctor-profile {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .dr-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--accent-rose);
+            border-radius: 50%;
+        }
+        .appointment-form {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .form-line {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .form-btn {
+            height: 35px;
+            background: var(--text-main);
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        .floating-review {
+            position: absolute;
+            width: 260px;
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            top: 60px;
+            right: -40px;
+            z-index: 10;
+        }
+        .stars { color: #ffb547; font-size: 0.85rem; margin-bottom: 4px;}
+
+        /* --- Scene 4 Elements --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            width: 85%;
+            max-width: 1100px;
+        }
+        .service-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 40px 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: border-color 0.3s;
+        }
+        .service-card:hover {
+            border-color: var(--accent-rose);
+        }
+        .card-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--accent-rose);
+            margin-bottom: 15px;
+            display: block;
+        }
+        .service-card h3 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Scene 5 Elements --- */
+        .luxury-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .price-reveal {
+            font-size: 6.5rem;
+            font-weight: 300;
+            color: var(--text-main);
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            position: relative;
+            line-height: 1;
+        }
+        .price-reveal span {
+            color: var(--accent-rose);
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .cta-btn {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--accent-rose);
+            padding: 14px 36px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--accent-rose-glow);
+            margin-bottom: 20px;
+        }
+        .sub-tier {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* System Action Overlays */
+        #start-overlay {
+            position: absolute;
+            inset: 0;
+            background: #09090b;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        .start-btn {
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 16px 40px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 40px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        .studio-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ad-viewport">
+        <div class="grid-overlay"></div>
+        <div id="vo-target" class="voiceover-bar"></div>
+
+        <div id="start-overlay">
+            <div class="studio-tag">Premium Motion Concept</div>
+            <button class="start-btn" onclick="initiateAdStudio()">Run Engine Commercial</button>
+        </div>
+
+        <div id="scene1" class="scene">
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <div id="typing-input" class="typing-text">Best Cosmetic Clinic Near Me</div>
+            </div>
+        </div>
+
+        <div id="scene2" class="scene">
+            <div class="results-wrapper">
+                <div class="competitor-card">
+                    <div class="competitor-title">Standard Aesthetic Center</div>
+                    <div class="competitor-url">https://www.genericclinic.com</div>
+                    <div class="competitor-desc">Laser treatments, clinical skincare, and filler options. Call for booking availability details.</div>
+                </div>
+                <div class="competitor-card">
+                    <div class="competitor-title">Skin & Laser Care Hub</div>
+                    <div class="competitor-url">https://www.locallaserhub.in</div>
+                    <div class="competitor-desc">Affordable skincare treatments near your area. Book standard consult hours directly via form.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="scene3" class="scene">
+            <div id="premium-web-mockup" class="premium-mockup">
+                <div class="mockup-nav">✦ luxurycosmetics.clinic/premium-experience</div>
+                <div class="mockup-body">
+                    <div class="clinic-hero">
+                        <h2>Sculpting Timeless Confidence</h2>
+                        <p>Bespoke non-surgical enhancements delivered by industry-leading dermatologists.</p>
+                        <div class="gallery-grid">
+                            <div class="gallery-img"></div>
+                            <div class="gallery-img"></div>
+                        </div>
+                    </div>
+                    <div class="right-pane">
+                        <div class="doctor-profile">
+                            <div class="dr-avatar"></div>
+                            <div>
+                                <h4 style="font-size:0.9rem; font-weight:500;">Dr. Elena Vance</h4>
+                                <p style="font-size:0.75rem; color:var(--text-muted)">Chief Aesthetic Physician</p>
+                            </div>
+                        </div>
+                        <div class="appointment-form">
+                            <div class="form-line" style="width: 40%"></div>
+                            <div class="form-line" style="width: 100%"></div>
+                            <div class="form-line" style="width: 75%"></div>
+                            <div class="form-btn"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="review-card" class="floating-review">
+                    <div class="stars">★★★★★</div>
+                    <p style="font-size: 0.8rem; line-height: 1.4; font-weight: 300;">"The precision, ambiance, and digital booking ecosystem reflect true luxury. My go-to clinic."</p>
+                    <p style="font-size: 0.7rem; color: var(--accent-rose); margin-top: 8px; font-weight: 500;">- Sophia R., Verified Patient</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="scene4" class="scene">
+            <div class="cards-grid">
+                <div class="service-card">
+                    <span class="card-num">01</span>
+                    <h3>Premium Website</h3>
+                </div>
+                <div class="service-card">
+                    <span class="card-num">02</span>
+                    <h3>Google Maps Opt.</h3>
+                </div>
+                <div class="service-card">
+                    <span class="card-num">03</span>
+                    <h3>Basic SEO Setup</h3>
+                </div>
+                <div class="service-card">
+                    <span class="card-num">04</span>
+                    <h3>GEO Setup</h3>
+                </div>
+            </div>
+        </div>
+
+        <div id="scene5" class="scene">
+            <h2 class="luxury-title">Growth System Package</h2>
+            <div class="price-reveal"><span>₹</span>6,999</div>
+            <button class="cta-btn">Make sure patients choose YOU</button>
+            <div class="sub-tier">Complete Presence Blueprint • Limited Studio Allocation</div>
+        </div>
+    </div>
+
+    <script>
+        function initiateAdStudio() {
+            // Remove user interface gatekeeper
+            gsap.to("#start-overlay", { opacity: 0, duration: 0.5, onComplete: () => {
+                document.getElementById("start-overlay").style.display = "none";
+                executeCommercialPipeline();
+            }});
+        }
+
+        function executeCommercialPipeline() {
+            const masterTimeline = gsap.timeline();
+            
+            // Dom Targets
+            const vo = document.getElementById("vo-target");
+            const s1 = document.getElementById("scene1");
+            const s2 = document.getElementById("scene2");
+            const s3 = document.getElementById("scene3");
+            const s4 = document.getElementById("scene4");
+            const s5 = document.getElementById("scene5");
+
+            // Ambient Camera Drift (60fps continuous slow pan)
+            gsap.to("#ad-viewport", {
+                backgroundPosition: "40px 40px",
+                duration: 20,
+                ease: "linear",
+                repeat: -1
+            });
+
+            /* ==========================================
+               SCENE 1: 0.0s - 4.0s
+               ========================================== */
+            masterTimeline.add(() => {
+                vo.innerHTML = '"Kal raat kisi ne search kiya... Best Cosmetic Clinic Near Me."';
+                gsap.to(vo, { opacity: 1, y: -10, duration: 0.6 });
+                
+                s1.style.visibility = "visible";
+                gsap.to(s1, { opacity: 1, duration: 0.8 });
+                
+                // Keynote Typing Action
+                gsap.to("#typing-input", { width: "100%", duration: 2.2, ease: "steps(28)", delay: 0.5 });
+            }, 0);
+
+            /* ==========================================
+               SCENE 2: 4.0s - 8.0s
+               ========================================== */
+            masterTimeline.add(() => {
+                // Outbound Scene 1
+                gsap.to(s1, { opacity: 0, y: -30, scale: 0.95, duration: 0.6, onComplete: () => s1.style.visibility = "hidden" });
+                
+                // Inbound Scene 2 Voiceover Update
+                gsap.to(vo, { opacity: 0, duration: 0.3, onComplete: () => {
+                    vo.innerHTML = '"Aur sirf 8 second mein decide kar liya... appointment kahan book karni hai."';
+                    gsap.to(vo, { opacity: 1, duration: 0.4 });
+                }});
+
+                s2.style.visibility = "visible";
+                gsap.to(s2, { opacity: 1, duration: 0.5 });
+                
+                // Cascade animation for competitor nodes
+                gsap.to(".competitor-card", { 
+                    opacity: 1, 
+                    y: -10, 
+                    stagger: 0.2, 
+                    duration: 0.8, 
+                    ease: "power2.out" 
+                });
+            }, 4.0);
+
+            /* ==========================================
+               SCENE 3: 8.0s - 13.0s
+               ========================================== */
+            masterTimeline.add(() => {
+                // Outbound Scene 2
+                gsap.to(s2, { opacity: 0, scale: 0.9, duration: 0.5, onComplete: () => s2.style.visibility = "hidden" });
+                
+                // Voiceover Transition
+                gsap.to(vo, { opacity: 0, duration: 0.3, onComplete: () => {
+                    vo.innerHTML = '"Cosmetic treatments trust pe bikte hain. Aur trust Google se start hota hai."';
+                    gsap.to(vo, { opacity: 1, duration: 0.4 });
+                }});
+
+                s3.style.visibility = "visible";
+                
+                // Sophisticated Apple Keynote entrance with CSS 3D Depth
+                gsap.fromTo(s3, 
+                    { opacity: 0, scale: 0.8, rotationX: 25 }, 
+                    { opacity: 1, scale: 1, rotationX: 0, duration: 1.2, ease: "power4.out" }
+                );
+
+                // Luxury parallax subtle drift inside the mockup view
+                gsap.fromTo("#premium-web-mockup", 
+                    { rotationY: -8 }, 
+                    { rotationY: 4, duration: 5, ease: "sine.inOut" }
+                );
+
+                // Float review card dynamically into framework space
+                gsap.fromTo("#review-card",
+                    { opacity: 0, x: 60, scale: 0.9 },
+                    { opacity: 1, x: 0, scale: 1, duration: 1.4, delay: 0.8, ease: "power3.out" }
+                );
+            }, 8.0);
+
+            /* ==========================================
+               SCENE 4: 13.0s - 17.0s
+               ========================================== */
+            masterTimeline.add(() => {
+                // Outbound Scene 3
+                gsap.to(s3, { opacity: 0, y: 50, rotationX: -10, duration: 0.6, onComplete: () => s3.style.visibility = "hidden" });
+
+                // Voiceover Switch
+                gsap.to(vo, { opacity: 0, duration: 0.3, onComplete: () => {
+                    vo.innerHTML = '"Isliye hum setup karte hain complete digital presence."';
+                    gsap.to(vo, { opacity: 1, duration: 0.4 });
+                }});
+
+                s4.style.visibility = "visible";
+                gsap.to(s4, { opacity: 1, duration: 0.4 });
+
+                // Linear modern staging of feature metrics
+                gsap.to(".service-card", {
+                    opacity: 1,
+                    y: 0,
+                    stagger: 0.12,
+                    duration: 0.8,
+                    ease: "power3.out"
+                });
+            }, 13.0);
+
+            /* ==========================================
+               SCENE 5: 17.0s - 20.0s (Outro / Valuation)
+               ========================================== */
+            masterTimeline.add(() => {
+                // Outbound Scene 4
+                gsap.to(s4, { opacity: 0, scale: 1.05, duration: 0.5, onComplete: () => s4.style.visibility = "hidden" });
+
+                // Voiceover Final Pricing Drop
+                gsap.to(vo, { opacity: 0, duration: 0.3, onComplete: () => {
+                    vo.innerHTML = '"Website, Google Maps aur SEO setup. Starting at just ₹6,999."';
+                    gsap.to(vo, { opacity: 1, duration: 0.4 });
+                }});
+
+                s5.style.visibility = "visible";
+                
+                // Cinematic layout scaling
+                gsap.fromTo(s5,
+                    { opacity: 0, scale: 0.96 },
+                    { opacity: 1, scale: 1, duration: 1, ease: "power2.out" }
+                );
+
+                // Luxury highlight flash over price metrics
+                gsap.fromTo(".price-reveal",
+                    { textShadow: "0 0 0px var(--accent-rose-glow)" },
+                    { textShadow: "0 0 40px var(--accent-rose-glow)", duration: 1.5, delay: 0.2 }
+                );
+            }, 17.0);
+        }
+    </script>
+</body>
+</html>
